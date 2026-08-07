@@ -1,0 +1,160 @@
+/* Luxury Graceful Animations CSS */
+
+/* Fade-Up Animation */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image Zoom on Hover */
+.img-zoom-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.img-zoom-wrapper img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-zoom-wrapper:hover img {
+  transform: scale(1.06);
+}
+
+/* Gallery Reveal Mask */
+.gallery-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-reveal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(1);
+  transform-origin: right;
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 2;
+}
+
+.gallery-reveal.visible::after {
+  transform: scaleX(0);
+}
+
+/* Timeline Animation */
+.timeline-item {
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 2px solid var(--border-color);
+  margin-bottom: 2.5rem;
+  transition: var(--transition);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--accent);
+  transition: var(--transition);
+}
+
+.timeline-item:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  transform: scale(1.25);
+}
+
+/* Glass Shine Micro Interaction */
+.shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 100%);
+  transform: skewX(-25deg);
+  transition: left 0.8s ease-in-out;
+}
+
+.shine-hover:hover::before {
+  left: 125%;
+}
+
+/* Before / After Slider Styling */
+.before-after-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  user-select: none;
+  height: 450px;
+}
+
+.before-after-img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.after-img-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  overflow: hidden;
+  border-right: 3px solid var(--accent);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+.after-img-wrapper .before-after-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 450px;
+  max-width: none;
+}
+
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  cursor: ew-resize;
+  z-index: 5;
+}

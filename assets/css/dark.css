@@ -1,0 +1,166 @@
+/* Dark Mode Palette Variables & Overrides */
+body.dark-mode {
+  --bg: #111827;
+  --surface: #1F2937;
+  --surface-alt: #162032;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent: #E9C46A;
+  --accent-light: #F4E2AC;
+  --highlight: #F9A8D4;
+  --border-color: rgba(233, 196, 106, 0.22);
+  --border-color-light: #2D3748;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+body.dark-mode .site-header.scrolled {
+  background: rgba(17, 24, 39, 0.94);
+  border-bottom: 1px solid rgba(233, 196, 106, 0.2);
+}
+
+body.dark-mode .navbar-brand {
+  color: #F8FAFC !important;
+}
+
+body.dark-mode .nav-link {
+  color: #F8FAFC !important;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+  color: #E9C46A !important;
+}
+
+body.dark-mode .dropdown-menu {
+  background: #1F2937;
+  border-color: rgba(233, 196, 106, 0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .dropdown-item {
+  color: #CBD5E1;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background: #162032;
+  color: #E9C46A;
+}
+
+body.dark-mode .glass-card,
+body.dark-mode .hero-overlay-card,
+body.dark-mode .package-card,
+body.dark-mode .venue-card,
+body.dark-mode .testimonial-card,
+body.dark-mode .cta-glass-card,
+body.dark-mode .portal-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.dark-mode .glass-card:hover,
+body.dark-mode .package-card:hover,
+body.dark-mode .venue-card:hover,
+body.dark-mode .portal-card:hover {
+  border-color: #E9C46A;
+  box-shadow: 0 12px 35px rgba(233, 196, 106, 0.15);
+}
+
+body.dark-mode .btn-luxury-outline {
+  color: #F8FAFC !important;
+  border-color: #E9C46A;
+}
+
+body.dark-mode .btn-luxury-outline:hover {
+  background: #E9C46A;
+  color: #111827 !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background: #162032;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F8FAFC;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  border-color: #E9C46A;
+  box-shadow: 0 0 10px rgba(233, 196, 106, 0.25);
+}
+
+body.dark-mode .modal-content {
+  background: #1F2937;
+  color: #F8FAFC;
+  border: 1px solid rgba(233, 196, 106, 0.3);
+}
+
+body.dark-mode .table {
+  color: #CBD5E1;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .table th {
+  color: #F8FAFC;
+  background: #162032;
+}
+
+body.dark-mode .accordion-item {
+  background: #1F2937;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .accordion-button {
+  background: #1F2937;
+  color: #F8FAFC;
+}
+
+body.dark-mode .accordion-button:not(.collapsed) {
+  background: #162032;
+  color: #E9C46A;
+}
+
+body.dark-mode .site-footer {
+  background: #18151E;
+  color: #E2E8F0;
+  border-top-color: rgba(233, 196, 106, 0.2);
+}
+
+body.dark-mode .footer-brand {
+  color: #FFFFFF;
+}
+
+body.dark-mode .footer-title {
+  color: #FFFFFF;
+}
+
+body.dark-mode .footer-links a {
+  color: #94A3B8;
+}
+
+body.dark-mode .footer-links a:hover {
+  color: #E9C46A;
+}
+
+body.dark-mode .newsletter-form input {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+body.dark-mode .social-icons a {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: transparent;
+  color: #E9C46A;
+}
+
+body.dark-mode .social-icons a:hover {
+  background: #E9C46A;
+  color: #111827;
+}
