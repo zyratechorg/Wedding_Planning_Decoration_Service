@@ -17,52 +17,70 @@
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
 </head>
-<body class="d-flex flex-column min-vh-100 justify-content-between py-4">
+<body class="d-flex flex-column min-vh-100 justify-content-start py-3 position-relative">
 
-  <!-- Floating Theme & RTL Toggles in Top Right Corner -->
-  <div class="position-fixed top-0 end-0 p-3 d-flex gap-2" style="z-index: 1100;">
+  <!-- Stable Theme & RTL Toggles in Top Right Corner -->
+  <div class="position-absolute top-0 end-0 p-3 d-flex gap-2" style="z-index: 1100;">
     <button class="theme-toggle-btn" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
     <button class="rtl-toggle-btn" aria-label="Toggle RTL Mode" title="Toggle RTL Layout">RTL</button>
   </div>
 
   <!-- Centered Brand Name Header -->
-  <div class="container text-center pt-3 mb-2">
-    <a class="navbar-brand fs-1 justify-content-center d-inline-flex" href="index.html">
+  <div class="container text-center pt-5 pt-md-3 mb-3">
+    <a class="navbar-brand fs-2 fs-md-1 justify-content-center d-inline-flex" href="index.html">
       <i class="fas fa-gem text-accent"></i> Aura <span class="ms-1">& Elegance</span>
     </a>
-    <p class="small text-secondary mt-1">Luxury Wedding Planning & Bespoke Event Decoration</p>
+    <p class="small text-secondary mt-1 mb-0">Luxury Wedding Planning & Bespoke Event Decoration</p>
   </div>
 
   <!-- Signup Form Section -->
-  <main class="container my-auto">
+  <main class="container mb-auto">
     <div class="row justify-content-center">
       <div class="col-md-6 col-lg-5 animate-fade-up">
         <div class="glass-card p-5 border-warning shadow-lg">
           <div class="text-center mb-4">
-            <i class="fas fa-user-plus text-accent display-4 mb-2"></i>
+            <i class="fas fa-user-plus text-accent fa-3x mb-3"></i>
             <h3 class="font-heading display-6">Sign Up</h3>
             <p class="small text-secondary">Join Aura & Elegance to unlock your planning hub</p>
           </div>
 
           <form onsubmit="event.preventDefault(); alert('Account created successfully! Redirecting to login...'); window.location.href='login.html';">
             <div class="mb-3">
-              <label class="form-label font-manrope small fw-bold">Full Name *</label>
-              <input type="text" class="form-control" placeholder="e.g. Sophia Vance" required>
+              <label class="form-label font-manrope small fw-bold"><i class="fas fa-user me-1 text-accent"></i> Full Name *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user text-accent"></i></span>
+                <input type="text" class="form-control" placeholder="e.g. Sophia Vance" required>
+              </div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label font-manrope small fw-bold">Email Address *</label>
-              <input type="email" class="form-control" placeholder="name@domain.com" required>
+              <label class="form-label font-manrope small fw-bold"><i class="fas fa-envelope me-1 text-accent"></i> Email Address *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-envelope text-accent"></i></span>
+                <input type="email" class="form-control" placeholder="name@domain.com" required>
+              </div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label font-manrope small fw-bold">Create Password *</label>
-              <input type="password" class="form-control" placeholder="Minimum 8 characters" required>
+              <label class="form-label font-manrope small fw-bold"><i class="fas fa-lock me-1 text-accent"></i> Create Password *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-lock text-accent"></i></span>
+                <input type="password" class="form-control" id="signup-password" placeholder="Minimum 8 characters" required>
+                <button class="btn btn-luxury-outline border-start-0 px-3" type="button" onclick="const p = document.getElementById('signup-password'); p.type = p.type === 'password' ? 'text' : 'password'; this.querySelector('i').classList.toggle('fa-eye'); this.querySelector('i').classList.toggle('fa-eye-slash');" style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                  <i class="fas fa-eye text-accent"></i>
+                </button>
+              </div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label font-manrope small fw-bold">Confirm Password *</label>
-              <input type="password" class="form-control" placeholder="Re-enter password" required>
+              <label class="form-label font-manrope small fw-bold"><i class="fas fa-key me-1 text-accent"></i> Confirm Password *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-key text-accent"></i></span>
+                <input type="password" class="form-control" id="confirm-password" placeholder="Re-enter password" required>
+                <button class="btn btn-luxury-outline border-start-0 px-3" type="button" onclick="const p = document.getElementById('confirm-password'); p.type = p.type === 'password' ? 'text' : 'password'; this.querySelector('i').classList.toggle('fa-eye'); this.querySelector('i').classList.toggle('fa-eye-slash');" style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                  <i class="fas fa-eye text-accent"></i>
+                </button>
+              </div>
             </div>
 
             <div class="mb-4">
@@ -76,7 +94,7 @@
 
             <div class="text-center mt-4 small">
               <span class="text-secondary">Already have an account?</span>
-              <a href="login.html" class="text-accent fw-bold ms-1">Sign In</a>
+              <a href="login.html" class="text-accent fw-bold ms-1"><i class="fas fa-sign-in-alt me-1"></i> Sign In</a>
             </div>
           </form>
         </div>
@@ -100,5 +118,7 @@
   <script src="assets/js/theme-toggle.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/animations.js"></script>
+  <!-- Back to Top Button -->
+  <button class="back-to-top-btn" aria-label="Back to top" title="Back to Top"><i class="fas fa-chevron-up"></i></button>
 </body>
 </html>

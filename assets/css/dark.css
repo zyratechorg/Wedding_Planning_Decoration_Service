@@ -18,9 +18,28 @@ body.dark-mode {
   --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
 }
 
+body.dark-mode .site-header {
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(233, 196, 106, 0.15);
+}
+
 body.dark-mode .site-header.scrolled {
-  background: rgba(17, 24, 39, 0.94);
-  border-bottom: 1px solid rgba(233, 196, 106, 0.2);
+  background: rgba(17, 24, 39, 0.96);
+  border-bottom: 1px solid rgba(233, 196, 106, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .navbar-toggler {
+  color: #F8FAFC !important;
+}
+
+body.dark-mode .theme-toggle-btn,
+body.dark-mode .rtl-toggle-btn {
+  background: #162032;
+  border-color: rgba(233, 196, 106, 0.3);
+  color: #E9C46A;
 }
 
 body.dark-mode .navbar-brand {
@@ -73,27 +92,83 @@ body.dark-mode .portal-card:hover {
 }
 
 body.dark-mode .btn-luxury-outline {
-  color: #F8FAFC !important;
-  border-color: #E9C46A;
+  background: rgba(233, 196, 106, 0.12) !important;
+  color: #E9C46A !important;
+  border: 1px solid #E9C46A !important;
 }
 
 body.dark-mode .btn-luxury-outline:hover {
-  background: #E9C46A;
+  background: #E9C46A !important;
   color: #111827 !important;
+  box-shadow: 0 8px 25px rgba(233, 196, 106, 0.4) !important;
 }
 
+body.dark-mode .bg-surface-alt {
+  background-color: #162032 !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
 body.dark-mode .form-control,
 body.dark-mode .form-select {
-  background: #162032;
-  border-color: rgba(255, 255, 255, 0.15);
-  color: #F8FAFC;
+  background-color: #162032 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #F8FAFC !important;
 }
 
+body.dark-mode .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23E9C46A' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 16px 12px !important;
+}
+
+html[dir="rtl"] body.dark-mode .form-select {
+  background-position: left 0.75rem center !important;
+}
+
+body.dark-mode .form-select option,
+body.dark-mode select option {
+  background-color: #1F2937 !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #94A3B8 !important;
+  opacity: 0.8 !important;
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus,
 body.dark-mode .form-control:focus,
 body.dark-mode .form-select:focus {
-  border-color: #E9C46A;
-  box-shadow: 0 0 10px rgba(233, 196, 106, 0.25);
+  background-color: #162032 !important;
+  color: #F8FAFC !important;
+  border-color: #E9C46A !important;
+  box-shadow: 0 0 10px rgba(233, 196, 106, 0.25) !important;
 }
+
+body.dark-mode input:-webkit-autofill,
+body.dark-mode input:-webkit-autofill:hover,
+body.dark-mode input:-webkit-autofill:focus,
+body.dark-mode textarea:-webkit-autofill,
+body.dark-mode textarea:-webkit-autofill:focus,
+body.dark-mode select:-webkit-autofill,
+body.dark-mode select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F8FAFC !important;
+  -webkit-box-shadow: 0 0 0px 1000px #162032 inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Make native calendar icon white in dark mode */
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) !important;
+  cursor: pointer;
+}
+
 
 body.dark-mode .modal-content {
   background: #1F2937;
@@ -101,14 +176,18 @@ body.dark-mode .modal-content {
   border: 1px solid rgba(233, 196, 106, 0.3);
 }
 
-body.dark-mode .table {
-  color: #CBD5E1;
-  border-color: rgba(255, 255, 255, 0.1);
+body.dark-mode .table,
+body.dark-mode .table th,
+body.dark-mode .table td,
+body.dark-mode .table > :not(caption) > * > * {
+  background-color: transparent !important;
+  color: #CBD5E1 !important;
+  border-color: rgba(233, 196, 106, 0.2) !important;
 }
 
 body.dark-mode .table th {
-  color: #F8FAFC;
-  background: #162032;
+  color: #F8FAFC !important;
+  background-color: rgba(22, 32, 50, 0.85) !important;
 }
 
 body.dark-mode .accordion-item {
@@ -164,3 +243,23 @@ body.dark-mode .social-icons a:hover {
   background: #E9C46A;
   color: #111827;
 }
+
+body.dark-mode .admin-toggle-btn:hover {
+  color: #E9C46A !important;
+  text-shadow: 0 0 8px rgba(233, 196, 106, 0.4);
+}
+
+body.dark-mode .input-group-text {
+  background-color: #162032 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #E9C46A !important;
+}
+
+@media (max-width: 1199.98px) {
+  body.dark-mode .navbar-nav .dropdown-menu {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+}
+
+
+

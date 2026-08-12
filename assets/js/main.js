@@ -25,22 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pure Vanilla JS Dropdown Fallback
-  const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
-  dropdownToggles.forEach(toggle => {
-    toggle.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const menu = toggle.nextElementSibling;
-      if (menu && menu.classList.contains('dropdown-menu')) {
-        // Close other open dropdowns
-        document.querySelectorAll('.dropdown-menu.show').forEach(m => {
-          if (m !== menu) m.classList.remove('show');
-        });
-        menu.classList.toggle('show');
-      }
-    });
-  });
 
   // Close dropdowns & navbar collapse when clicking outside
   document.addEventListener('click', (e) => {
@@ -183,4 +167,34 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('💍 Luxury Wedding Planning Checklist PDF download initiated! Check your downloads folder.');
     });
   });
+
+  // Back to Top Button Auto-Creation & Event Listener
+  let backToTopBtn = document.querySelector('.back-to-top-btn');
+  if (!backToTopBtn) {
+    backToTopBtn = document.createElement('button');
+    backToTopBtn.className = 'back-to-top-btn';
+    backToTopBtn.setAttribute('aria-label', 'Back to top');
+    backToTopBtn.setAttribute('title', 'Back to Top');
+    backToTopBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    document.body.appendChild(backToTopBtn);
+  }
+
+  const toggleBackToTop = () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  };
+
+  window.addEventListener('scroll', toggleBackToTop);
+  toggleBackToTop();
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 });
+
