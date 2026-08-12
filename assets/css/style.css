@@ -640,6 +640,27 @@ button,
   transform: scale(1.12);
 }
 
+/* Dashboard Sticky Header Styles */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(255, 247, 242, 0.95) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.dashboard-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.bg-surface-alt {
+  background-color: var(--surface-alt) !important;
+}
+
 /* Authentication Page Input Groups & Icon Styles */
 .input-group-text {
   background-color: var(--surface-alt);

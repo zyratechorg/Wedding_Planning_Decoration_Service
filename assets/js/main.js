@@ -4,7 +4,7 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   // Sticky Navbar Shrink Effect
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.site-header, .dashboard-header');
   if (header) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 40) {
