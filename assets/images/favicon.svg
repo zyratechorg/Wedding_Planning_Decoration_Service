@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap');
+      .logo-monogram {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 38px;
+        letter-spacing: -2px;
+      }
+      .logo-est {
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 4px;
+        letter-spacing: 0.25em;
+      }
+    </style>
+  </defs>
+  
+  <!-- Outer Hexagonal Frame -->
+  <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#D4AF37" stroke-width="1.8" />
+  <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="2 2" />
+  
+  <!-- Central Monogram AE -->
+  <text x="50" y="58" class="logo-monogram" fill="#D4AF37" text-anchor="middle">AE</text>
+  
+  <!-- Small Star Sparkles above the monogram -->
+  <!-- Top Sparkle -->
+  <path d="M 50 14 C 50 17, 48 19, 46 19 C 48 19, 50 21, 50 24 C 50 21, 52 21, 54 19 C 52 19, 50 17, 50 14 Z" fill="#D4AF37" />
+  
+  <!-- Bottom Est. label -->
+  <text x="50" y="80" class="logo-est" fill="#D4AF37" text-anchor="middle">EST. 2026</text>
+</svg>

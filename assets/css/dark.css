@@ -58,7 +58,7 @@ body.dark-mode .nav-link.active {
 body.dark-mode .dropdown-menu {
   background: #1F2937;
   border-color: rgba(233, 196, 106, 0.25);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 body.dark-mode .dropdown-item {
@@ -179,7 +179,7 @@ body.dark-mode .modal-content {
 body.dark-mode .table,
 body.dark-mode .table th,
 body.dark-mode .table td,
-body.dark-mode .table > :not(caption) > * > * {
+body.dark-mode .table> :not(caption)>*>* {
   background-color: transparent !important;
   color: #CBD5E1 !important;
   border-color: rgba(233, 196, 106, 0.2) !important;
@@ -208,7 +208,7 @@ body.dark-mode .accordion-button:not(.collapsed) {
 body.dark-mode .site-footer {
   background: #18151E;
   color: #E2E8F0;
-  border-top-color: rgba(233, 196, 106, 0.2);
+  border-top: none;
 }
 
 body.dark-mode .footer-brand {
@@ -271,6 +271,3 @@ body.dark-mode .dashboard-header.scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   border-bottom: 1px solid rgba(233, 196, 106, 0.25) !important;
 }
-
-
-

@@ -43,35 +43,83 @@ body {
 }
 
 /* Typography & Hierarchy Rules */
-h1, h2, h3, h4, h5, h6, .font-heading, .section-title, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6, .navbar-brand, .footer-brand, .footer-title {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading,
+.section-title,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6,
+.navbar-brand,
+.footer-brand,
+.footer-title {
   font-family: 'Cormorant Garamond', serif;
   color: var(--text-primary);
-  font-weight: 500 !important; /* Maintained strictly below 600 for visual hierarchy */
+  font-weight: 500 !important;
+  /* Maintained strictly below 600 for visual hierarchy */
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
 /* Ensure bold heading overrides do not exceed 550 */
-h1.fw-bold, h2.fw-bold, h3.fw-bold, h4.fw-bold, h5.fw-bold, h6.fw-bold,
-.display-1.fw-bold, .display-2.fw-bold, .display-3.fw-bold, .display-4.fw-bold, .display-5.fw-bold, .display-6.fw-bold,
-.font-heading.fw-bold, .section-title.fw-bold, .navbar-brand.fw-bold, .footer-brand.fw-bold {
+h1.fw-bold,
+h2.fw-bold,
+h3.fw-bold,
+h4.fw-bold,
+h5.fw-bold,
+h6.fw-bold,
+.display-1.fw-bold,
+.display-2.fw-bold,
+.display-3.fw-bold,
+.display-4.fw-bold,
+.display-5.fw-bold,
+.display-6.fw-bold,
+.font-heading.fw-bold,
+.section-title.fw-bold,
+.navbar-brand.fw-bold,
+.footer-brand.fw-bold {
   font-weight: 550 !important;
 }
 
 /* Paragraphs, Subheadings, Body & Form Controls (400 - 550) */
-body, p, .section-subtitle, .lead, span, label, input, select, textarea, button, .nav-link, .dropdown-item, .footer-links a {
+body,
+p,
+.section-subtitle,
+.lead,
+span,
+label,
+input,
+select,
+textarea,
+button,
+.nav-link,
+.dropdown-item,
+.footer-links a {
   font-weight: 450;
 }
 
-.section-subtitle, .lead, .subheading, .form-label {
+.section-subtitle,
+.lead,
+.subheading,
+.form-label {
   font-weight: 500;
 }
 
-.fw-bold, .fw-bolder {
+.fw-bold,
+.fw-bolder {
   font-weight: 550 !important;
 }
 
-.font-manrope, .price-tag, .badge-manrope {
+.font-manrope,
+.price-tag,
+.badge-manrope {
   font-family: 'Manrope', sans-serif;
 }
 
@@ -134,33 +182,7 @@ button,
   align-items: center !important;
 }
 
-.btn-luxury-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #6D28D9 100%);
-  color: #ffffff !important;
-  font-family: 'Manrope', sans-serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.85rem 2rem;
-  border-radius: var(--radius-pill);
-  border: none;
-  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.btn-luxury-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.45);
-  background: linear-gradient(135deg, #6D28D9 0%, var(--primary) 100%);
-}
-
+.btn-luxury-primary,
 .btn-luxury-gold {
   background: linear-gradient(135deg, var(--accent) 0%, #B89320 100%);
   color: #111827 !important;
@@ -182,6 +204,7 @@ button,
   transition: var(--transition);
 }
 
+.btn-luxury-primary:hover,
 .btn-luxury-gold:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
@@ -210,6 +233,23 @@ button,
 .btn-luxury-outline:hover {
   background: var(--accent);
   color: #111827 !important;
+}
+
+/* Brand Logo Custom Styling */
+.brand-logo {
+  height: 32px;
+  width: auto;
+  vertical-align: middle;
+  transition: var(--transition);
+}
+
+.brand-logo:hover {
+  transform: scale(1.08) rotate(2deg);
+}
+
+/* Page Banner Spacing Adjustments */
+.page-banner {
+  padding-top: 5rem !important;
 }
 
 /* Header & Navbar Custom Styling */
@@ -259,7 +299,8 @@ button,
   transition: var(--transition);
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: var(--primary) !important;
 }
 
@@ -275,7 +316,8 @@ button,
   transform: translateX(-50%);
 }
 
-.nav-link:hover::after, .nav-link.active::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   width: 60%;
 }
 
@@ -342,8 +384,15 @@ button,
 }
 
 @keyframes dropdownFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .dropdown-menu {
@@ -437,38 +486,38 @@ button,
 }
 
 /* Heading Spacing Following Tags & Badges */
-.section-tag + h1,
-.section-tag + h2,
-.section-tag + h3,
-.section-tag + h4,
-.section-tag + h5,
-.section-tag + h6,
-.section-tag + .section-title,
-.section-tag + .display-1,
-.section-tag + .display-2,
-.section-tag + .display-3,
-.section-tag + .display-4,
-.section-tag + .display-5,
-.section-tag + .display-6,
-.luxury-badge + h1,
-.luxury-badge + h2,
-.luxury-badge + h3,
-.luxury-badge + h4,
-.luxury-badge + h5,
-.luxury-badge + h6,
-.luxury-badge + .section-title,
-.luxury-badge + .display-1,
-.luxury-badge + .display-2,
-.luxury-badge + .display-3,
-.luxury-badge + .display-4,
-.luxury-badge + .display-5,
-.luxury-badge + .display-6,
-.badge + h1,
-.badge + h2,
-.badge + h3,
-.badge + h4,
-.badge + h5,
-.badge + h6 {
+.section-tag+h1,
+.section-tag+h2,
+.section-tag+h3,
+.section-tag+h4,
+.section-tag+h5,
+.section-tag+h6,
+.section-tag+.section-title,
+.section-tag+.display-1,
+.section-tag+.display-2,
+.section-tag+.display-3,
+.section-tag+.display-4,
+.section-tag+.display-5,
+.section-tag+.display-6,
+.luxury-badge+h1,
+.luxury-badge+h2,
+.luxury-badge+h3,
+.luxury-badge+h4,
+.luxury-badge+h5,
+.luxury-badge+h6,
+.luxury-badge+.section-title,
+.luxury-badge+.display-1,
+.luxury-badge+.display-2,
+.luxury-badge+.display-3,
+.luxury-badge+.display-4,
+.luxury-badge+.display-5,
+.luxury-badge+.display-6,
+.badge+h1,
+.badge+h2,
+.badge+h3,
+.badge+h4,
+.badge+h5,
+.badge+h6 {
   margin-top: 0.25rem;
 }
 
@@ -477,7 +526,7 @@ button,
   background: #FFFFFF;
   color: var(--text-secondary);
   padding: 5rem 0 2rem;
-  border-top: 1px solid var(--border-color);
+  border-top: none;
   margin-top: 5rem;
 }
 
@@ -577,7 +626,10 @@ button,
 
 /* Responsive adjustments */
 @media (max-width: 991px) {
-  .section-title { font-size: 2.2rem; }
+  .section-title {
+    font-size: 2.2rem;
+  }
+
   .navbar-collapse {
     background: var(--surface);
     padding: 1.5rem;
@@ -693,6 +745,176 @@ html[dir="rtl"] .input-group .form-control {
   }
 }
 
+/* Portfolio Page Custom Adjustments */
+.portfolio-page .portfolio-filter-btn {
+  font-size: 0.8rem !important;
+  padding: 0.5rem 1.25rem !important;
+}
 
+.portfolio-page .luxury-badge {
+  font-size: 0.65rem !important;
+  padding: 0.25rem 0.7rem !important;
+}
 
+/* Global Heading Font Size Overrides (Reduced by 15-20% for elegant proportions) */
+h1,
+.h1 {
+  font-size: 2.15rem !important;
+}
 
+h2,
+.h2 {
+  font-size: 1.75rem !important;
+}
+
+h3,
+.h3 {
+  font-size: 1.4rem !important;
+}
+
+h4,
+.h4 {
+  font-size: 1.2rem !important;
+}
+
+h5,
+.h5 {
+  font-size: 1.05rem !important;
+}
+
+h6,
+.h6 {
+  font-size: 0.9rem !important;
+}
+
+/* Display Headings (Reduced proportionately) */
+.display-1 {
+  font-size: 4.2rem !important;
+}
+
+.display-2 {
+  font-size: 3.5rem !important;
+}
+
+.display-3 {
+  font-size: 2.8rem !important;
+}
+
+.display-4 {
+  font-size: 2.2rem !important;
+}
+
+.display-5 {
+  font-size: 1.75rem !important;
+}
+
+.display-6 {
+  font-size: 1.4rem !important;
+}
+
+/* ==========================================================================
+   Dashboard Side Navigation Layout Styles
+   ========================================================================== */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg);
+}
+
+.dashboard-sidebar {
+  width: 280px;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border-color);
+  z-index: 1040;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+}
+
+.dashboard-main {
+  flex: 1;
+  margin-left: 280px;
+  min-height: 100vh;
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-top-bar {
+  height: 75px;
+  background-color: var(--surface-alt);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1030;
+}
+
+.dashboard-sidebar .nav-link {
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  border: none;
+}
+
+.dashboard-sidebar .nav-link:hover {
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--accent);
+}
+
+.dashboard-sidebar .nav-link.active {
+  background: linear-gradient(135deg, var(--accent) 0%, #B89320 100%) !important;
+  color: #111827 !important;
+  border: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Dark mode overrides for dashboard sidebar */
+body.dark-mode .dashboard-sidebar {
+  background: #111827 !important;
+}
+
+body.dark-mode .dashboard-top-bar {
+  background: #111827 !important;
+}
+
+body.dark-mode .dashboard-sidebar .nav-link {
+  color: #F8FAFC;
+}
+
+body.dark-mode .dashboard-sidebar .nav-link:hover {
+  background: rgba(233, 196, 106, 0.1);
+  color: #E9C46A;
+}
+
+body.dark-mode .dashboard-sidebar .nav-link.active {
+  background: linear-gradient(135deg, #E9C46A 0%, #D4AF37 100%) !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 15px rgba(233, 196, 106, 0.3);
+}
+
+/* Mobile responsive styles */
+@media (max-width: 991.98px) {
+  .dashboard-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .dashboard-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .dashboard-main {
+    margin-left: 0 !important;
+  }
+}
