@@ -39,6 +39,7 @@ body {
   font-size: 1rem;
   line-height: 1.7;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
@@ -159,6 +160,15 @@ a:hover {
   box-shadow: var(--shadow-md);
   border-radius: var(--radius-md);
   transition: var(--transition);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.package-approval-title {
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .glass-card:hover,
@@ -820,6 +830,7 @@ h6,
   min-height: 100vh;
   width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
 }
 
@@ -832,7 +843,7 @@ h6,
   background: var(--surface-alt);
   border-right: 1px solid var(--border-color);
   z-index: 1040;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), left 0.3s cubic-bezier(0.16, 1, 0.3, 1), right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -840,19 +851,71 @@ h6,
 }
 
 .dashboard-main {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
   margin-left: 280px;
   min-height: 100vh;
-  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), margin-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .dashboard-main {
+    max-width: calc(100% - 280px);
+    width: calc(100% - 280px);
+  }
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.dashboard-content .container-fluid,
+.dashboard-content .tab-content,
+.dashboard-content .tab-pane,
+.dashboard-content .glass-card {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dashboard-top-bar {
-  height: 75px;
-  background-color: var(--surface-alt);
+  position: sticky;
+  top: 0;
+  min-height: 72px;
+  background-color: rgba(255, 247, 242, 0.94);
   border-bottom: 1px solid var(--border-color);
   z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Sidebar Menu Navigation with Fixed Margins */
+.dashboard-sidebar .sidebar-nav {
+  margin-bottom: 1.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dashboard-sidebar .sidebar-nav .nav-item {
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.dashboard-sidebar .sidebar-nav .nav-item:last-child {
+  margin-bottom: 0;
 }
 
 .dashboard-sidebar .nav-link {
@@ -862,10 +925,46 @@ h6,
   font-family: 'Manrope', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.8rem 1.25rem;
   border-radius: var(--radius-md);
   transition: var(--transition);
   border: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+.dashboard-sidebar .nav-link .nav-text {
+  text-align: left;
+  flex: 1;
+}
+
+.dashboard-sidebar .nav-link i {
+  width: 20px;
+  min-width: 20px;
+  font-size: 1.05rem;
+  text-align: center;
+  margin-right: 0.75rem;
+  margin-left: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.dashboard-sidebar .logout-link {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.dashboard-sidebar .sidebar-footer {
+  text-align: left;
 }
 
 .dashboard-sidebar .nav-link:hover {
@@ -886,7 +985,9 @@ body.dark-mode .dashboard-sidebar {
 }
 
 body.dark-mode .dashboard-top-bar {
-  background: #111827 !important;
+  background: rgba(17, 24, 39, 0.94) !important;
+  border-bottom: 1px solid rgba(233, 196, 106, 0.2) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
 }
 
 body.dark-mode .dashboard-sidebar .nav-link {
@@ -917,4 +1018,203 @@ body.dark-mode .dashboard-sidebar .nav-link.active {
   .dashboard-main {
     margin-left: 0 !important;
   }
+
+  .dashboard-top-bar {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-top-bar {
+    min-height: 62px;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .dashboard-top-bar .theme-toggle-btn,
+  .dashboard-top-bar .rtl-toggle-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.75rem;
+  }
+
+  .dashboard-top-bar .couple-profile-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .dashboard-top-bar #sidebarToggle {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.9rem;
+  }
+}
+
+/* Sidebar Mobile Backdrop Overlay */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1035;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Vendor Tracker Table Responsive Styles (Horizontal Scroll for 360px, 768px, 1024px)
+   ========================================================================== */
+.vendor-table-responsive {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border-color);
+  background: var(--surface-alt);
+}
+
+.vendor-table {
+  width: 100%;
+  min-width: 760px; /* Guarantees horizontal scrolling on 360px, 768px, and 1024px without compressing */
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.vendor-table th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.9rem 0.85rem;
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.vendor-table td {
+  padding: 0.85rem 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.vendor-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vendor-table .badge {
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.65rem;
+  white-space: nowrap;
+}
+
+.vendor-table .btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* Custom Luxury Gold Scrollbar */
+.vendor-table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.vendor-table-responsive::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+}
+
+.vendor-table-responsive::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.vendor-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Tablet (768px) and 1024px Viewport Optimizations */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .dashboard-content {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .dashboard-content {
+    padding: 1rem 0.75rem !important;
+  }
+}
+
+/* Dark Mode Vendor Table Overrides */
+body.dark-mode .vendor-table-responsive {
+  border-color: rgba(233, 196, 106, 0.15);
+  background: #162032;
+}
+
+body.dark-mode .vendor-table-responsive::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark-mode .vendor-table th {
+  background: #111827;
+  border-bottom-color: rgba(233, 196, 106, 0.2);
+  color: var(--text-secondary);
+}
+
+body.dark-mode .vendor-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Table Scroll Indicator Badge (High Visibility in Light & Dark Mode) */
+.table-scroll-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  background-color: rgba(212, 175, 55, 0.15);
+  color: #7A5B0B !important; /* High contrast deep luxury gold/bronze for light mode */
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.text-accent {
+  color: #8C6808 !important; /* High contrast gold/amber for light mode */
+}
+
+body.dark-mode .table-scroll-badge {
+  background-color: rgba(233, 196, 106, 0.18);
+  color: #F4E2AC !important; /* Bright warm gold for dark mode */
+  border-color: rgba(233, 196, 106, 0.4);
+}
+
+body.dark-mode .text-accent {
+  color: var(--accent) !important;
 }

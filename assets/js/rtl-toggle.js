@@ -6,6 +6,12 @@
   const RTL_KEY = 'aura_wedding_rtl';
 
   function getSavedRTL() {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('dir') === 'rtl' || urlParams.get('rtl') === 'true') {
+        return 'rtl';
+      }
+    } catch (e) {}
     return localStorage.getItem(RTL_KEY) || 'ltr';
   }
 
